@@ -1,7 +1,11 @@
 // src/config/db.js
 const { PrismaClient } = require("@prisma/client");
+const { PrismaMariaDb } = require("@prisma/adapter-mariadb");
+
+const adapter = new PrismaMariaDb(process.env.DATABASE_URL);
 
 const prisma = new PrismaClient({
+  adapter,
   log:
     process.env.NODE_ENV === "development"
       ? ["query", "error", "warn"]
@@ -15,10 +19,6 @@ async function connectDB() {
   } catch (err) {
     console.error("❌ Database connection failed:", err);
     process.exit(1);
-
-    // process.exit(0) ✅ = success / normal exit
-
-    // process.exit(1) ❌ = error / failure
   }
 }
 
