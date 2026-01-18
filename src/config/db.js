@@ -15,6 +15,10 @@ async function connectDB() {
   } catch (err) {
     console.error("❌ Database connection failed:", err);
     process.exit(1);
+
+    // process.exit(0) ✅ = success / normal exit
+
+    // process.exit(1) ❌ = error / failure
   }
 }
 

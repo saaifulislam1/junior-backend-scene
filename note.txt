@@ -1,0 +1,69 @@
+In Node.js there are two module systems:
+
+1) CommonJS (older, still very common in Express)
+
+Uses require / module.exports:
+
+const { PrismaClient } = require("@prisma/client");
+
+
+This works by default in Node unless you change settings.
+
+2) ES Modules (modern JavaScript)
+
+Uses import / export:
+
+import { PrismaClient } from "@prisma/client";
+
+
+This only works if your project is set up for ESM.
+
+Why you’re seeing require in my examples
+
+Most Express starter projects and many companies still use CommonJS because:
+
+it “just works” without extra config
+
+less friction for beginners
+
+tons of Node/Express code examples use it
+
+So I defaulted to the simplest setup to reduce setup pain.
+
+How to know which one your project is using
+
+Check your package.json.
+
+If you see this:
+{
+  "type": "module"
+}
+
+
+✅ You’re using ESM → you should use import.
+
+If you do NOT see "type": "module"
+
+✅ You’re using CommonJS → use require.
+
+If you want to switch to import style (ESM)
+
+Add to package.json:
+
+"type": "module"
+
+
+Then write:
+
+import { PrismaClient } from "@prisma/client";
+const prisma = new PrismaClient();
+
+
+⚠️ But: switching to ESM can cause other changes (like __dirname handling, and some libraries’ import styles). For learning + job prep, CommonJS is totally acceptable.
+
+
+
+
+---------------
+
+
